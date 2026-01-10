@@ -1,0 +1,49 @@
+
+--- INTERNSHALA DETAILED ---
+{
+  "_id": "695c48c3215bc8e3f23fdc68",
+  "jobLink": "https://internshala.com/internship/detail/full-stack-development-internship-in-ernakulam-at-drakon1766116880",
+  "__v": 0,
+  "createdAt": "2026-01-05T23:26:55.547Z",
+  "lastUpdated": "2026-01-09T21:30:13.488Z",
+  "location": "Ernakulam",
+  "postedDate": "3 weeks ago",
+  "skills": [
+    "Java",
+    "JavaScript",
+    "PostgreSQL",
+    "React",
+    "REST API",
+    "TypeScript",
+    "Tailwind CSS"
+  ],
+  "source": "internshala",
+  "updatedAt": "2026-01-09T21:30:13.490Z"
+}
+
+--- SHINE DETAILED ---
+{
+  "_id": "695c4ae6215bc8e3f23fdf07",
+  "jobLink": "https://www.shine.comhttps://www.shine.com/jobs/lead-dot-net-developer/cocentrus/18392086",
+  "__v": 0,
+  "createdAt": "2026-01-05T23:35:59.693Z",
+  "experience": "6 to 11 Yrs",
+  "lastUpdated": "2026-01-09T21:40:22.692Z",
+  "location": "Gurugram",
+  "postedDate": "4 days ago",
+  "salary": "Not disclosed",
+  "skills": [
+    ".net framework",
+    "asp.net",
+    "software engineers",
+    ".net with mvc",
+    "azure",
+    "react.js",
+    "programmers",
+    "asp.net mvc",
+    ".net",
+    "fullstack developer"
+  ],
+  "source": "shine",
+  "updatedAt": "2026-01-09T21:40:22.695Z"
+}

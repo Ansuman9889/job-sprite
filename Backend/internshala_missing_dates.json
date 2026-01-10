@@ -1,0 +1,93 @@
+[
+  {
+    "_id": "695c48c3215bc8e3f23fdc6a",
+    "jobTitle": null,
+    "location": "",
+    "companyName": null,
+    "__v": 0,
+    "createdAt": "2026-01-05T23:26:55.547Z",
+    "lastUpdated": "2026-01-09T21:30:13.490Z",
+    "postedDate": "",
+    "skills": [],
+    "source": "internshala",
+    "updatedAt": "2026-01-09T21:30:13.490Z"
+  },
+  {
+    "_id": "695c48c3215bc8e3f23fdc9f",
+    "jobLink": "https://internshala.com/internship/detail/work-from-home-full-stack-development-internship-at-mindenious-edutech1767601362",
+    "__v": 0,
+    "createdAt": "2026-01-05T23:26:55.547Z",
+    "lastUpdated": "2026-01-06T06:30:08.411Z",
+    "location": "Work from home",
+    "postedDate": "",
+    "skills": [
+      "PHP",
+      "MySQL",
+      "HTML",
+      "JavaScript",
+      "Python",
+      "MongoDB"
+    ],
+    "source": "internshala",
+    "updatedAt": "2026-01-06T06:30:08.413Z"
+  },
+  {
+    "_id": "695c48c3215bc8e3f23fdca9",
+    "jobLink": "https://internshala.com/internship/detail/full-stack-development-internship-in-bangalore-at-everventure-technologies-private-limited1767596258",
+    "__v": 0,
+    "createdAt": "2026-01-05T23:26:55.547Z",
+    "lastUpdated": "2026-01-06T15:32:27.392Z",
+    "location": "Bangalore",
+    "postedDate": "",
+    "skills": [
+      "HTML",
+      "CSS",
+      "JavaScript",
+      "Node.js",
+      "React",
+      "Next.js"
+    ],
+    "source": "internshala",
+    "updatedAt": "2026-01-06T15:32:27.393Z"
+  },
+  {
+    "_id": "695c48c3215bc8e3f23fdcaa",
+    "jobLink": "https://internshala.com/internship/detail/work-from-home-front-end-development-internship-at-vega-visionary-training-fze1767597611",
+    "__v": 0,
+    "createdAt": "2026-01-05T23:26:55.547Z",
+    "lastUpdated": "2026-01-06T09:29:36.998Z",
+    "location": "Work from home",
+    "postedDate": "",
+    "skills": [
+      "HTML",
+      "CSS",
+      "JavaScript",
+      "Git",
+      "UI & UX Design",
+      "GitHub",
+      "Frontend development"
+    ],
+    "source": "internshala",
+    "updatedAt": "2026-01-06T09:29:37.085Z"
+  },
+  {
+    "_id": "695c48c3215bc8e3f23fdd60",
+    "jobLink": "https://internshala.com/internship/detail/work-from-home-python-development-internship-at-cloudzapier1767601305",
+    "__v": 0,
+    "createdAt": "2026-01-05T23:26:55.547Z",
+    "lastUpdated": "2026-01-07T03:30:00.498Z",
+    "location": "Work from home",
+    "postedDate": "",
+    "skills": [
+      "HTML",
+      "CSS",
+      "Python",
+      "Django",
+      "Machine Learning",
+      "REST API",
+      "Flask"
+    ],
+    "source": "internshala",
+    "updatedAt": "2026-01-07T03:30:00.498Z"
+  }
+]
