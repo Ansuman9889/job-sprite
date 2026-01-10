@@ -13,6 +13,10 @@ const userSchema = new mongoose.Schema({
     password: {
         type: String,
         required: true
+    },
+    trials: {
+        type: Number,
+        default: 8
     }
 }, { timestamps: true });
 

@@ -1,4 +1,5 @@
 const { Groq } = require('groq-sdk');
+const User = require('../models/User');
 require('dotenv').config();
 
 const groq = new Groq({ apiKey: process.env.GROQ_API_KEY });
@@ -11,6 +12,24 @@ exports.generateResume = async (req, res) => {
     }
 
     try {
+        // Check user trials
+        const user = await User.findById(req.user.userId);
+        if (!user) {
+            return res.status(404).json({ error: 'User not found' });
+        }
+
+        if (user.trials <= 0) {
+            return res.status(403).json({ error: 'No free trials left' });
+        }
+
+        // Decrement trials
+        user.trials -= 1;
+        await user.save();
+
+        // Set remaining trials header
+        res.setHeader('X-Trials-Remaining', user.trials.toString());
+        res.setHeader('Access-Control-Expose-Headers', 'X-Trials-Remaining');
+
         res.setHeader('Content-Type', 'text/html');
         res.setHeader('Transfer-Encoding', 'chunked');
 

@@ -1,7 +1,7 @@
 import axios from 'axios';
 import authService from './authService';
 
-const API_URL = '/api';
+const API_URL = 'https://jobsprite-backend.onrender.com/api';
 
 const getJobs = async (platform) => {
     const token = authService.getToken();

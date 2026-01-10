@@ -8,7 +8,7 @@ import { useAuth } from '../context/AuthContext';
 
 const ResumeGenerator = () => {
     const navigate = useNavigate();
-    const { user } = useAuth();
+    const { user, updateUser } = useAuth();
     const [jobDescription, setJobDescription] = useState('');
     const [loading, setLoading] = useState(false);
     const [resumeHtml, setResumeHtml] = useState('');
@@ -20,11 +20,17 @@ const ResumeGenerator = () => {
         setLoading(true);
         try {
             const token = localStorage.getItem('token');
-            const response = await axios.post('/api/generate-resume', {
+            const response = await axios.post('https://jobsprite-backend.onrender.com/api/generate-resume', {
                 jobDescription
             }, {
                 headers: { Authorization: `Bearer ${token}` }
             });
+
+            // Update trials from header
+            const remainingTrials = response.headers['x-trials-remaining'];
+            if (remainingTrials !== undefined) {
+                updateUser({ trials: parseInt(remainingTrials) });
+            }
 
             // Extract body content if full HTML is returned
             let content = response.data;
@@ -47,7 +53,11 @@ const ResumeGenerator = () => {
             setResumeHtml(content);
         } catch (error) {
             console.error('Error generating resume:', error);
-            alert('Failed to generate resume. Please try again.');
+            if (error.response && error.response.status === 403) {
+                alert('No free trials left. Please upgrade to continue.');
+            } else {
+                alert('Failed to generate resume. Please try again.');
+            }
         } finally {
             setLoading(false);
         }
@@ -178,7 +188,12 @@ const ResumeGenerator = () => {
                         <ArrowLeft className="w-4 h-4" />
                         Back to Dashboard
                     </button>
-                    <h1 className="text-2xl font-bold tracking-tight">AI Resume Generator</h1>
+                    <div className="flex items-center gap-4">
+                        <div className="px-4 py-1 rounded-full bg-white/10 border border-white/10 text-xs font-bold uppercase tracking-widest">
+                            Trials Left: <span className={user?.trials > 0 ? "text-green-400" : "text-red-500"}>{user?.trials ?? 0}</span>
+                        </div>
+                        <h1 className="text-2xl font-bold tracking-tight">AI Resume Generator</h1>
+                    </div>
                 </div>
 
                 <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 h-[calc(100vh-120px)]">
@@ -196,13 +211,18 @@ const ResumeGenerator = () => {
                             />
                             <button
                                 onClick={generateResume}
-                                disabled={loading || !jobDescription.trim()}
+                                disabled={loading || !jobDescription.trim() || (user?.trials <= 0)}
                                 className="w-full py-3 bg-white text-black font-bold uppercase tracking-widest text-xs hover:bg-neutral-200 transition-colors disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2"
                             >
                                 {loading ? (
                                     <>
                                         <Loader2 className="w-4 h-4 animate-spin" />
                                         Generating...
+                                    </>
+                                ) : (user?.trials <= 0) ? (
+                                    <>
+                                        <FileText className="w-4 h-4" />
+                                        No Free Trials Left
                                     </>
                                 ) : (
                                     <>
