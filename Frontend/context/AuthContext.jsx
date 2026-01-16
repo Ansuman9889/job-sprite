@@ -9,13 +9,21 @@ export const AuthProvider = ({ children }) => {
     const [loading, setLoading] = useState(true);
 
     useEffect(() => {
-        const storedUser = authService.getCurrentUser();
-        const storedToken = authService.getToken();
-        if (storedUser && storedToken) {
-            setUser(storedUser);
-            setToken(storedToken);
-        }
-        setLoading(false);
+        const initAuth = async () => {
+            const storedToken = authService.getToken();
+            if (storedToken) {
+                const data = await authService.verifyToken();
+                if (data && data.user) {
+                    setUser(data.user);
+                    setToken(storedToken);
+                } else {
+                    setUser(null);
+                    setToken(null);
+                }
+            }
+            setLoading(false);
+        };
+        initAuth();
     }, []);
 
     const login = async (email, password) => {

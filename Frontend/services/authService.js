@@ -46,12 +46,32 @@ const getToken = () => {
     return localStorage.getItem('token');
 };
 
+const verifyToken = async () => {
+    const token = getToken();
+    if (!token) return null;
+
+    try {
+        const response = await axios.get(`${API_URL}/verify`, {
+            headers: {
+                Authorization: `Bearer ${token}`
+            },
+            withCredentials: true
+        });
+        return response.data;
+    } catch (error) {
+        console.error('Token verification failed:', error.response?.data || error.message);
+        logout();
+        return null;
+    }
+};
+
 const authService = {
     login,
     signup,
     logout,
     getCurrentUser,
-    getToken
+    getToken,
+    verifyToken
 };
 
 export default authService;

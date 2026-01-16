@@ -98,7 +98,29 @@ const login = async (req, res) => {
     }
 };
 
+const verify = async (req, res) => {
+    try {
+        const user = await User.findById(req.user.userId).select('-password');
+        if (!user) {
+            return res.status(404).json({ message: 'User not found' });
+        }
+        res.status(200).json({
+            message: 'Token verified',
+            user: {
+                id: user._id,
+                fullName: user.fullName,
+                email: user.email,
+                trials: user.trials
+            }
+        });
+    } catch (error) {
+        console.error('Verify error:', error);
+        res.status(500).json({ message: 'Server error during verification' });
+    }
+};
+
 module.exports = {
     signup,
-    login
+    login,
+    verify
 };
