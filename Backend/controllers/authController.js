@@ -44,7 +44,8 @@ const signup = async (req, res) => {
             user: {
                 id: newUser._id,
                 fullName: newUser.fullName,
-                email: newUser.email
+                email: newUser.email,
+                trials: newUser.trials
             }
         });
 

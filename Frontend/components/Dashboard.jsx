@@ -176,6 +176,68 @@ const Dashboard = () => {
         return `${Math.floor(diffInDays / 30)} months ago`;
     };
 
+    const getFormattedLink = (job, sourceId) => {
+        let link = job.jobLink || '';
+        if (!link) return '#';
+
+        const lowerSource = (job.source || sourceId || '').toLowerCase();
+
+        // 1. Shine Fix - Handle Concatenation and Typo
+        // Bad: https://www.shine.comhttps//www.shine.com/jobs/...
+        // Bad: https://www.shine.comhttps://www.shine.com/jobs/...
+        if (link.includes('shine.com')) {
+            // Check for double http occurrence
+            if ((link.match(/http/g) || []).length > 1) {
+                // Split by common delimiters of the error
+                // The error often manifests as 'https//' or 'https://' concatenated
+                // We take the last part which is likely the real path
+                if (link.includes('https//')) {
+                    const parts = link.split('https//');
+                    return 'https://' + parts[parts.length - 1];
+                }
+                if (link.includes('https://')) {
+                    const parts = link.split('https://');
+                    return 'https://' + parts[parts.length - 1];
+                }
+            }
+        }
+
+        // 2. Foundit Fix
+        if (lowerSource.includes('foundit')) {
+            const domain = 'https://www.foundit.in';
+            // If it doesn't start with http, it's relative (e.g. "job/..." or "/job/...")
+            if (!link.startsWith('http')) {
+                // Ensure leading slash for cleanliness, though not strictly required if appending to domain without slash
+                const cleanPath = link.startsWith('/') ? link : `/${link}`;
+                return `${domain}${cleanPath}`;
+            }
+
+            // Regex Replace any localhost/IP origin if it somehow came as absolute localhost URL
+            return link.replace(/^https?:\/\/(localhost|127\.0\.0\.1|192\.168\.\d+\.\d+)(:\d+)?/, domain);
+        }
+
+        // 3. Unstop Fix
+        if (lowerSource.includes('unstop')) {
+            const domain = 'https://unstop.com';
+
+            // If it doesn't start with http, it's relative (e.g. "jobs/..." or "/jobs/...")
+            if (!link.startsWith('http')) {
+                const cleanPath = link.startsWith('/') ? link : `/${link}`;
+                return `${domain}${cleanPath}`;
+            }
+
+            // Force fix for localhost:3001 specifically strings first (in case backend sends explicit localhost)
+            if (link.includes('localhost:3001')) {
+                return link.replace('http://localhost:3001', domain).replace('https://localhost:3001', domain);
+            }
+
+            // General Regex Replace
+            return link.replace(/^https?:\/\/(localhost|127\.0\.0\.1|192\.168\.\d+\.\d+)(:\d+)?/, domain);
+        }
+
+        return link;
+    };
+
     // Apply filters effect
     useEffect(() => {
         if (view !== 'jobs' || !selectedRole) return;
@@ -232,15 +294,15 @@ const Dashboard = () => {
             </div>
 
             {/* Navbar */}
-            <nav className="relative z-50 px-6 py-6 flex justify-between items-center max-w-7xl mx-auto border-b border-white/5 backdrop-blur-sm">
-                <div className="flex items-center cursor-pointer" onClick={() => setView('platforms')}>
+            <nav className="relative z-50 px-6 py-6 flex flex-wrap justify-between items-center gap-4 max-w-7xl mx-auto border-b border-white/5 backdrop-blur-sm">
+                <div className="flex items-center cursor-pointer mr-4" onClick={() => setView('platforms')}>
                     <span className="text-xl font-bold tracking-tight text-white">
                         JobSprite
                     </span>
                 </div>
 
                 {/* Global Search Bar */}
-                <form onSubmit={handleGlobalSearch} className="hidden md:flex items-center flex-1 max-w-md mx-8 relative group">
+                <form onSubmit={handleGlobalSearch} className="flex order-last w-full mt-4 md:mt-0 md:order-none md:w-auto md:flex-1 items-center max-w-md mx-auto md:mx-8 relative group">
                     <Search className="absolute left-4 w-4 h-4 text-neutral-500 group-focus-within:text-white transition-colors" />
                     <input
                         type="text"
@@ -254,12 +316,12 @@ const Dashboard = () => {
                 <div className="flex items-center gap-6">
                     <button
                         onClick={() => navigate('/resume-generator')}
-                        className="hidden md:flex items-center gap-2 px-4 py-2 rounded-full bg-white/5 border border-white/10 hover:bg-white hover:text-black transition-all duration-300"
+                        className="flex items-center gap-2 px-3 py-2 md:px-4 rounded-full bg-white/5 border border-white/10 hover:bg-white hover:text-black transition-all duration-300"
                     >
                         <FileText className="w-4 h-4" />
-                        <span className="text-xs font-bold tracking-widest uppercase">AI Resume</span>
+                        <span className="text-[10px] md:text-xs font-bold tracking-widest uppercase">AI Resume</span>
                     </button>
-                    <div className="hidden md:flex items-center gap-3 px-4 py-2 rounded-full bg-white/5 border border-white/10 backdrop-blur-md">
+                    <div className="hidden sm:flex items-center gap-3 px-4 py-2 rounded-full bg-white/5 border border-white/10 backdrop-blur-md">
                         <div className="w-1.5 h-1.5 rounded-full bg-white animate-pulse shadow-[0_0_10px_white]" />
                         <span className="text-xs tracking-widest uppercase text-neutral-400">User: <span className="text-white font-bold">{user?.fullName || 'Guest'}</span></span>
                     </div>
@@ -512,7 +574,7 @@ const Dashboard = () => {
                                             <div className="flex items-center">
                                                 {job.jobLink && (
                                                     <a
-                                                        href={job.jobLink}
+                                                        href={getFormattedLink(job, selectedPlatform?.id)}
                                                         target="_blank"
                                                         rel="noopener noreferrer"
                                                         className="relative px-8 py-3 bg-white text-black font-bold text-xs tracking-widest uppercase hover:bg-neutral-200 transition-colors overflow-hidden group/btn"
@@ -618,7 +680,7 @@ const Dashboard = () => {
                                                 <div className="flex items-center">
                                                     {job.jobLink && (
                                                         <a
-                                                            href={job.jobLink}
+                                                            href={getFormattedLink(job, null)}
                                                             target="_blank"
                                                             rel="noopener noreferrer"
                                                             className="relative px-8 py-3 bg-white text-black font-bold text-xs tracking-widest uppercase hover:bg-neutral-200 transition-colors overflow-hidden group/btn"

@@ -180,19 +180,22 @@ const ResumeGenerator = () => {
 
             <div className="relative z-10 max-w-6xl mx-auto">
                 {/* Header */}
-                <div className="flex items-center justify-between mb-8">
+                {/* Header */}
+                <div className="flex flex-col md:flex-row md:items-center justify-between gap-6 mb-8">
                     <button
                         onClick={() => navigate('/dashboard')}
-                        className="flex items-center gap-2 text-neutral-400 hover:text-white transition-colors uppercase text-xs tracking-widest"
+                        className="flex items-center gap-2 text-neutral-400 hover:text-white transition-colors uppercase text-xs tracking-widest self-start"
                     >
                         <ArrowLeft className="w-4 h-4" />
                         Back to Dashboard
                     </button>
-                    <div className="flex items-center gap-4">
-                        <div className="px-4 py-1 rounded-full bg-white/10 border border-white/10 text-xs font-bold uppercase tracking-widest">
-                            Trials Left: <span className={user?.trials > 0 ? "text-green-400" : "text-red-500"}>{user?.trials ?? 0}</span>
+                    <div className="flex flex-col md:flex-row md:items-center gap-4 self-start md:self-auto w-full md:w-auto">
+                        <div className="flex items-center justify-between w-full md:w-auto gap-4">
+                            <h1 className="text-2xl md:text-3xl font-bold tracking-tight order-last md:order-none">AI Resume Generator</h1>
+                            <div className="px-4 py-1 rounded-full bg-white/10 border border-white/10 text-xs font-bold uppercase tracking-widest whitespace-nowrap">
+                                Trials: <span className={user?.trials > 0 ? "text-green-400" : "text-red-500"}>{user?.trials}</span>
+                            </div>
                         </div>
-                        <h1 className="text-2xl font-bold tracking-tight">AI Resume Generator</h1>
                     </div>
                 </div>
 
